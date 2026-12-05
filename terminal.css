@@ -231,6 +231,12 @@ a:focus-visible {
   font: inherit;
   caret-color: var(--green);
 }
+/* iOS zooms the page when a focused input's text is under 16px */
+@media (hover: none) {
+  .term__input {
+    font-size: 16px;
+  }
+}
 .term__input:focus-visible {
   outline: none; /* the blinking caret is the focus indicator */
 }
@@ -407,6 +413,7 @@ a:focus-visible {
     display: flex;
     flex-direction: column;
     height: 100svh;
+    height: 100dvh;
     gap: 0;
   }
   .side {

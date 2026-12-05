@@ -116,7 +116,10 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Only grab focus on devices with a mouse. On phones, focusing the input
   // pops up the keyboard and covers the content people are trying to read.
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // On touch screens, drop the keyboard after a command so the output is readable
+  // and the page doesn't shift around under it.
+  const settle = () => (finePointer ? input.focus({ preventScroll: true }) : input.blur());
 
   document.querySelectorAll("[data-email]").forEach((a) => (a.href = LINKS.email));
 
@@ -335,6 +338,7 @@
     const v = input.value;
     input.value = "";
     run(v);
+    if (!finePointer) input.blur();
   });
 
   function complete() {
@@ -396,7 +400,7 @@
     const b = e.target.closest("button.cmd");
     if (!b) return;
     run(b.dataset.cmd);
-    if (finePointer) input.focus({ preventScroll: true });
+    settle();
   });
 
   // Clicking empty space in the terminal focuses the input (mouse only, and not while selecting text)
