@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  document.documentElement.classList.add("js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Email is assembled at runtime so it never appears as plain text in the HTML,
@@ -34,12 +33,7 @@
     }
   }
 
-  // --- Nav border on scroll + active link ---------------------------------
-  const nav = document.querySelector(".nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 10);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
+  // Highlight the nav link for the section in view
   const links = [...document.querySelectorAll(".nav__links a")];
   const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const sectionObs = new IntersectionObserver(
@@ -52,20 +46,6 @@
     { rootMargin: "-45% 0px -50% 0px" }
   );
   sections.forEach((s) => sectionObs.observe(s));
-
-  // --- Reveal on scroll ----------------------------------------------------
-  const revealObs = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-visible");
-          obs.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
   // --- Code rain (hero only, subtle) --------------------------------------
   const canvas = document.querySelector(".hero__rain");
@@ -103,7 +83,7 @@
 
     ctx.fillStyle = "rgba(0, 0, 0, 0.07)";
     ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
-    ctx.font = `${size}px "JetBrains Mono", monospace`;
+    ctx.font = `${size}px "IBM Plex Mono", monospace`;
 
     for (let i = 0; i < cols; i++) {
       const s = streams[i];

@@ -71,8 +71,8 @@ a:focus-visible {
 .side {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  padding: 28px 24px;
+  gap: 20px;
+  padding: 24px 22px;
   border: 1px solid var(--line);
   background: #010301;
   overflow-y: auto;
@@ -180,24 +180,13 @@ a:focus-visible {
   font-size: 12px;
   color: var(--muted);
 }
-.term__dots {
-  display: flex;
-  gap: 6px;
-}
-.term__dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid var(--green-dim);
-}
 .term__title {
   flex: 1;
   text-align: center;
 }
-.term__spacer {
-  width: 42px;
+.term__line[hidden] {
+  display: none;
 }
-
 .term__screen {
   flex: 1;
   overflow-y: auto;
@@ -242,6 +231,9 @@ a:focus-visible {
   font: inherit;
   caret-color: var(--green);
 }
+.term__input:focus-visible {
+  outline: none; /* the blinking caret is the focus indicator */
+}
 
 .dim {
   color: var(--muted);
@@ -254,17 +246,60 @@ a:focus-visible {
   color: #ff6b6b;
 }
 
-/* clickable command / path */
+/* clickable command / path: real buttons, styled as inline text */
 .cmd {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed var(--green-dim);
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
   color: var(--green);
   cursor: pointer;
-  border-bottom: 1px dashed var(--green-dim);
+  text-align: left;
 }
-.cmd:hover,
-.cmd:focus-visible {
+.cmd:hover {
   text-shadow: var(--glow-sm);
   border-bottom-color: var(--green);
-  outline: none;
+}
+:focus-visible {
+  outline: 1px dashed var(--green);
+  outline-offset: 3px;
+}
+.welcome,
+.boot-end {
+  margin-top: 12px;
+}
+.boot-end .welcome {
+  margin-top: 10px;
+}
+
+/* hidden from sight, still read by screen readers and search engines */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 100;
+  padding: 6px 12px;
+  background: var(--green);
+  color: #000;
+}
+.skip-link:focus {
+  left: 8px;
 }
 
 /* --- Output blocks ------------------------------------------------------- */

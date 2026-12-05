@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Source for og.png, the link preview image (1200x630).
+  Regenerate with Chrome:
+    chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=og.png scripts/og.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=VT323&display=block" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #000; }
+    body {
+      position: relative;
+      box-sizing: border-box;
+      padding: 84px 96px;
+      font-family: "IBM Plex Mono", monospace;
+      color: #b9f2c7;
+    }
+    body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(0,0,0,.25) 4px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%);
+    }
+    .prompt { font-size: 28px; color: #39ff6a; text-shadow: 0 0 2px #39ff6a, 0 0 10px rgba(57,255,106,.5); }
+    .prompt span { color: #5f9a70; text-shadow: none; }
+    h1 {
+      margin: 44px 0 0;
+      font-family: "VT323", monospace;
+      font-weight: 400;
+      font-size: 190px;
+      line-height: .82;
+      color: #39ff6a;
+      text-shadow: 0 0 2px #b6ffc8, 0 0 8px rgba(57,255,106,.9), 0 0 26px rgba(57,255,106,.55), 0 0 60px rgba(57,255,106,.3);
+    }
+    p { margin: 40px 0 0; font-size: 30px; line-height: 1.4; }
+    .url { position: absolute; right: 96px; top: 88px; font-size: 24px; color: #5f9a70; }
+  </style>
+</head>
+<body>
+  <div class="prompt">guest@coopersizemore<span>:~$</span> whoami</div>
+  <h1>Cooper<br />Sizemore</h1>
+  <p>Software engineer. CS at NC State, class of 2027.</p>
+  <div class="url">coopersizemore.dev</div>
+</body>
+</html>

@@ -1,145 +1,87 @@
 (() => {
   "use strict";
 
+  const C = window.CONTENT; // from content.js
+
   // ==========================================================================
-  // Content
+  // Helpers
   // ==========================================================================
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // A clickable command. Real <button>s so keyboards and screen readers treat them as controls.
+  const cmd = (c, label) => `<button type="button" class="cmd" data-cmd="${esc(c)}">${label || esc(c)}</button>`;
+
+  const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
   // Email is assembled at runtime so it never appears as plain text in the HTML,
   // which keeps it away from most spam scrapers.
   const EMAIL = ["coopergrayson04", "gmail.com"].join("@");
 
   const LINKS = {
-    github: "https://github.com/coopersizemore",
-    linkedin: "https://www.linkedin.com/in/cooper-sizemore/",
-    resume: "resume.pdf",
+    github: C.links.github,
+    linkedin: C.links.linkedin,
+    resume: C.links.resume,
     email: "mailto:" + EMAIL,
   };
 
   const ROOT = "/coopersizemore";
 
+  // ==========================================================================
+  // Filesystem, built from content.js
+  // ==========================================================================
+  const stack = (items) => `<div class="stack">${items.map(esc).join(" · ")}</div>`;
+
+  const jobHTML = (j) => `
+    <div class="item">
+      <h3>${esc(j.title)} <span class="hl">@ ${esc(j.org)}</span></h3>
+      <div class="meta">${esc(j.when)}, ${esc(j.where)}</div>
+      <ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+      ${stack(j.stack)}
+    </div>`;
+
+  const projectHTML = (p) => `
+    <div class="item">
+      <h3>${esc(p.name)} <span class="hl">// ${esc(p.note)}</span></h3>
+      <p>${esc(p.description)}</p>
+      ${stack(p.stack)}
+      ${p.url ? `<div class="links">${ext(p.url, "Source on GitHub")}</div>` : ""}
+    </div>`;
+
   const FS = {
     aboutme: {
       title: "about me",
       files: {
-        "bio.txt": `
-          <p>I'm a senior studying Computer Science (minor in Business) at <span class="hl">NC State</span>.
-          My internships have mostly been on the backend: data pipelines, microservices, and the testing systems
-          that keep them honest.</p>
-          <p>Most recently at <span class="hl">Fidelity</span>, I built a framework that checks financial numbers
-          stay consistent all the way from the backend services to the screen. Before that I shipped telemetry
-          services at <span class="hl">Chesapeake Technology</span>.</p>
-          <p>Outside of work I spend a lot of time building community. I revived NC State's ACM chapter,
-          helped launch a hackathon, and TA Data Structures &amp; Algorithms.</p>`,
-        "skills.json": `
-          <div class="item">
-            <div class="kv">
-              <span class="dim">languages</span><span>Python, Java, JavaScript, SQL, C, HTML/CSS</span>
-              <span class="dim">frameworks</span><span>React, FastAPI, Spring Boot, Node.js, PyTorch, Cypress, Cucumber</span>
-              <span class="dim">infra</span><span>PostgreSQL, Docker, Kubernetes, Kafka, Redis, Ansible, Linux</span>
-            </div>
-          </div>`,
-        "leadership.md": `
-          <div class="item">
-            <h3>President → Vice President <span class="hl">@ ACM, NC State</span></h3>
-            <ul>
-              <li>Rebuilt the chapter: 200+ members and 14 events in two semesters.</li>
-              <li>Grew funding from $2.5K to $20K+ and the team from 5 officers to 50+ members.</li>
-              <li>Launched WolfHacks 2026, a 24-hour hackathon with 200 attendees.</li>
-            </ul>
-          </div>
-          <div class="item">
-            <h3>Teaching Assistant <span class="hl">@ Data Structures &amp; Algorithms</span></h3>
-            <ul><li>Supporting 158 students through algorithm analysis and implementation.</li></ul>
-          </div>
-          <div class="item">
-            <h3>Also</h3>
-            <p class="dim">HackNC State organizer · CS Student Ambassador · App Dev Club Flutter lead</p>
-          </div>`,
+        "bio.txt": C.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join(""),
+        "skills.txt": `
+          <div class="item"><div class="kv">
+            ${C.about.skills.map((s) => `<span class="dim">${esc(s.label.toLowerCase())}</span><span>${esc(s.items.join(", "))}</span>`).join("")}
+          </div></div>`,
+        "leadership.md": C.about.leadership
+          .map((l) => `<div class="item"><h3>${esc(l.role)}</h3><p>${esc(l.text)}</p></div>`)
+          .join(""),
       },
     },
-
     experience: {
       title: "experience",
-      files: {
-        "fidelity.log": `
-          <div class="item">
-            <h3>Software Engineering Intern <span class="hl">@ Fidelity Investments</span></h3>
-            <div class="meta">Summer 2026 · Durham, NC</div>
-            <ul>
-              <li>Built an end-to-end integration testing framework that verifies financial calculations agree across backend services, APIs, and the rendered UI.</li>
-              <li>The framework caught <span class="hl">7</span> production-impacting data discrepancies.</li>
-              <li>Designed a config-driven validation engine (Strategy pattern), so new tests are mostly configuration.</li>
-              <li>Cut suite runtime from <span class="hl">30+ min to 8 min</span> through caching and smarter execution.</li>
-            </ul>
-            <div class="stack">JavaScript · Cypress · Cucumber · Agentic AI</div>
-          </div>`,
-        "chesapeake.log": `
-          <div class="item">
-            <h3>Software Engineering Intern <span class="hl">@ Chesapeake Technology</span></h3>
-            <div class="meta">Summer 2025 · Remote</div>
-            <ul>
-              <li>Shipped FastAPI microservices that turn device telemetry into customer reports, on PostgreSQL and Kubernetes.</li>
-              <li>Reworked the Kafka message format, cutting event volume by <span class="hl">75%</span>.</li>
-              <li>Designed the Postgres schemas and query layer behind the reporting APIs.</li>
-              <li>Raised test coverage from <span class="hl">22% to 66%</span> with unit and integration tests.</li>
-            </ul>
-            <div class="stack">Python · FastAPI · PostgreSQL · Kafka · Kubernetes</div>
-          </div>`,
-        "ncstate-research.log": `
-          <div class="item">
-            <h3>AI Undergraduate Researcher <span class="hl">@ NC State</span></h3>
-            <div class="meta">Spring 2025 · Raleigh, NC</div>
-            <ul>
-              <li>Benchmarked LLMs on redacting personal information from K-12 student essays.</li>
-              <li>Compared prompting strategies and error patterns across models.</li>
-            </ul>
-            <div class="stack">Python · PyTorch · Hugging Face</div>
-          </div>`,
-      },
+      files: Object.fromEntries(C.experience.map((j) => [j.file, jobHTML(j)])),
     },
-
     projects: {
       title: "projects",
-      files: {
-        "interview-arcade.md": `
-          <div class="item">
-            <h3>Interview Arcade <span class="hl">// 1st place overall, HackNC 2025</span></h3>
-            <p>Mock technical interviews with a retro arcade look. Audio streams to the backend in chunks as you talk,
-            Gemini scores your code and communication, and ElevenLabs reads the feedback back to you.</p>
-            <div class="stack">React · FastAPI · Gemini API · ElevenLabs</div>
-            <div class="links"><a href="https://github.com/coopersizemore/InterviewArcade" target="_blank" rel="noopener">github ↗</a></div>
-          </div>`,
-        "playls.md": `
-          <div class="item">
-            <h3>PlayLS <span class="hl">// in development</span></h3>
-            <p>A lazy Susan for Spotify playlists. Songs come up for review a set number of days after being added;
-            keep, skip, or cut them, and removals sync back to Spotify.</p>
-            <div class="stack">React · FastAPI · SQLAlchemy · Supabase · Vercel</div>
-            <div class="links"><a href="https://github.com/coopersizemore/playls" target="_blank" rel="noopener">github ↗</a></div>
-          </div>`,
-        "cafe-ordering.md": `
-          <div class="item">
-            <h3>Cafe Ordering System <span class="hl">// NC State</span></h3>
-            <p>A full-stack cafe platform with customer and staff roles, authentication, and live order tracking.</p>
-            <div class="stack">React · Spring Boot · Hibernate · MySQL</div>
-          </div>`,
-      },
+      files: Object.fromEntries(C.projects.map((p) => [p.file, projectHTML(p)])),
     },
-
     contact: {
       title: "contact",
       files: {
         "links.txt": `
-          <p>Hiring, building something interesting, or just want to swap notes? Reach out.</p>
-          <div class="item">
-            <div class="kv">
-              <span class="dim">email</span><a href="${LINKS.email}">${EMAIL.replace("@", " [at] ")}</a>
-              <span class="dim">github</span><a href="${LINKS.github}" target="_blank" rel="noopener">github.com/coopersizemore</a>
-              <span class="dim">linkedin</span><a href="${LINKS.linkedin}" target="_blank" rel="noopener">linkedin.com/in/cooper-sizemore</a>
-              <span class="dim">resume</span><a href="${LINKS.resume}" target="_blank" rel="noopener">resume.pdf</a>
-            </div>
-          </div>
-          <p class="dim">Shortcut: ${cmd("open github")}, ${cmd("open linkedin")}, ${cmd("open resume")}, ${cmd("open email")}</p>`,
+          <p>${esc(C.contact)}</p>
+          <div class="item"><div class="kv">
+            <span class="dim">email</span><a href="${LINKS.email}">${esc(EMAIL.replace("@", " [at] "))}</a>
+            <span class="dim">github</span>${ext(LINKS.github, "github.com/coopersizemore")}
+            <span class="dim">linkedin</span>${ext(LINKS.linkedin, "linkedin.com/in/cooper-sizemore")}
+            <span class="dim">resume</span>${ext(LINKS.resume, "resume.pdf")}
+          </div></div>
+          <p class="dim">Shortcuts: ${["github", "linkedin", "resume", "email"].map((k) => cmd(`open ${k}`)).join(", ")}</p>`,
       },
     },
   };
@@ -149,10 +91,10 @@
   const COMMANDS = {
     help: "show this list",
     ls: "list directory contents",
-    cd: "change directory (cd projects, cd .., cd ~)",
+    cd: "change directory (cd projects, cd .., cd -)",
     cat: "print a file (cat playls.md)",
     pwd: "print current directory",
-    open: "open a link: github | linkedin | resume | email",
+    open: "open a link: github, linkedin, resume, or email",
     whoami: "who is this guy?",
     history: "show command history",
     clear: "clear the screen (ctrl+l)",
@@ -160,39 +102,47 @@
   };
 
   // ==========================================================================
-  // Helpers
+  // DOM and state
   // ==========================================================================
-  function cmd(c, label) {
-    return `<span class="cmd" tabindex="0" role="button" data-cmd="${c}">${label || c}</span>`;
-  }
-
-  const esc = (s) =>
-    s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
   const $ = (id) => document.getElementById(id);
   const screen = $("screen");
   const output = $("output");
   const input = $("input");
   const form = $("form");
   const promptEl = $("prompt");
+  const announcer = $("announce");
   const titleEl = document.querySelector(".term__title");
+  const sideLinks = [...document.querySelectorAll(".side__nav [data-dir]")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Only grab focus on devices with a mouse. On phones, focusing the input
+  // pops up the keyboard and covers the content people are trying to read.
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  document.querySelectorAll("[data-email]").forEach((a) => (a.href = LINKS.email));
 
   let cwd = null; // null = root, otherwise a key of FS
+  let prevCwd = null; // for `cd -`
   const cmdHistory = [];
   let histIdx = 0;
 
   const pathOf = (dir) => (dir ? `~/${dir}` : "~");
   const promptHTML = () => `<span class="p">guest@coopersizemore:<span class="path">${pathOf(cwd)}</span>$</span>`;
 
-  document.querySelectorAll("[data-email]").forEach((a) => (a.href = LINKS.email));
-
-  const sideLinks = [...document.querySelectorAll(".side__nav [data-dir]")];
+  const announce = (text) => {
+    announcer.textContent = "";
+    // a fresh text node each time so repeated messages are still read
+    requestAnimationFrame(() => (announcer.textContent = text));
+  };
 
   function renderPrompt() {
     promptEl.innerHTML = promptHTML();
     titleEl.textContent = `guest@coopersizemore: ${pathOf(cwd)}`;
-    sideLinks.forEach((el) => el.classList.toggle("is-active", el.dataset.dir === cwd));
+    sideLinks.forEach((el) => {
+      const active = el.dataset.dir === cwd;
+      el.classList.toggle("is-active", active);
+      if (active) el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
+    });
   }
 
   function print(html) {
@@ -228,8 +178,8 @@
     }
 
     const parts = path.split("/").filter((p) => p && p !== ".");
-    for (let i = 0; i < parts.length; i++) {
-      const seg = parts[i].toLowerCase();
+    for (const raw of parts) {
+      const seg = raw.toLowerCase();
       if (file) return null; // can't descend into a file
       if (seg === "..") {
         dir = null;
@@ -241,8 +191,11 @@
       } else {
         const files = FS[dir].files;
         const match = files[seg] ? seg : Object.keys(files).find((f) => f.split(".")[0] === seg);
-        if (!match) return null;
-        file = match;
+        if (match) file = match;
+        // Forgiving: "cd projects" from inside ~/experience means the sibling folder.
+        // The tree is only one level deep, so this is never ambiguous.
+        else if (FS[seg]) dir = seg;
+        else return null;
       }
     }
 
@@ -253,18 +206,18 @@
 
   const pageHTML = (dir) =>
     `<div class="page"><h2>${FS[dir].title}</h2>${Object.values(FS[dir].files).join("")}</div>
-     <div class="hint">${cmd("ls")} to list files · ${cmd("cd ..", "cd ..")} to go back · ${cmd("help")} for commands</div>`;
+     <div class="hint">${cmd("ls")} lists files here, ${cmd("cd ..")} goes back, and ${cmd("help")} shows every command.</div>`;
 
   const lsRoot = () =>
     `<div class="ls">${DIRS.map((d) => cmd(`cd ${d}`, `<span class="dir">${d}/</span>`)).join("")}</div>`;
 
   const lsDir = (dir) =>
     `<div class="ls">${Object.keys(FS[dir].files)
-      .map((f) => cmd(`cat ${f}`, f))
+      .map((f) => cmd(`cat ${f}`, esc(f)))
       .join("")}</div>`;
 
   // ==========================================================================
-  // Commands
+  // Commands. Each gets (args, flags) with flags like -la already split out.
   // ==========================================================================
   const handlers = {
     help() {
@@ -272,7 +225,7 @@
         .map(([c, d]) => `${cmd(c)}<span class="dim">${d}</span>`)
         .join("");
       return `<div class="help">${rows}</div>
-        <div class="hint">tip: tab autocompletes, ↑/↓ cycles history, and anything green is clickable.</div>`;
+        <div class="hint">Tab autocompletes, the up and down arrows cycle history, and anything green is clickable.</div>`;
     },
 
     ls(args) {
@@ -281,26 +234,29 @@
       if (!r) return `<span class="err">ls: cannot access '${esc(args[0])}': No such file or directory</span>`;
       if (r.type === "root") return lsRoot();
       if (r.type === "dir") return lsDir(r.dir);
-      return cmd(`cat ${r.dir === cwd ? r.name : `${r.dir}/${r.name}`}`, r.name);
+      return cmd(`cat ${r.dir === cwd ? r.name : `${r.dir}/${r.name}`}`, esc(r.name));
     },
 
     cd(args) {
-      const target = args[0] || "~";
+      let target = args[0] || "~";
+      if (target === "-") target = prevCwd ? `~/${prevCwd}` : "~";
       const r = resolve(target);
       if (!r) return `<span class="err">cd: no such file or directory: ${esc(target)}</span>`;
       if (r.type === "file") return `<span class="err">cd: not a directory: ${esc(target)}</span>`;
+      prevCwd = cwd;
       cwd = r.type === "dir" ? r.dir : null;
       renderPrompt();
       window.history.replaceState(null, "", cwd ? `#${cwd}` : location.pathname);
+      announce(cwd ? `Showing ${FS[cwd].title}.` : "Back at the top level.");
       return cwd ? pageHTML(cwd) : "";
     },
 
     cat(args) {
-      if (!args[0]) return `<span class="err">cat: missing file operand</span>`;
+      if (!args[0]) return `<span class="err">cat: missing file name</span> <span class="dim">Try</span> ${cmd("ls")}`;
       const r = resolve(args[0]);
       if (!r) return `<span class="err">cat: ${esc(args[0])}: No such file or directory</span>`;
       if (r.type !== "file")
-        return `<span class="err">cat: ${esc(args[0])}: Is a directory</span> <span class="dim">· try</span> ${cmd(
+        return `<span class="err">cat: ${esc(args[0])}: Is a directory</span> <span class="dim">Try</span> ${cmd(
           `cd ${r.dir || "~"}`
         )}`;
       return `<div class="page">${FS[r.dir].files[r.name]}</div>`;
@@ -311,8 +267,7 @@
     },
 
     whoami() {
-      return `<div class="page"><p><span class="hl">Cooper Sizemore</span>, software engineer and CS senior at NC State.
-        Backend services, test infrastructure, and full-stack products.</p>
+      return `<div class="page"><p><span class="hl">${esc(C.name)}</span>, ${esc(C.role.toLowerCase())}. ${esc(C.school)}.</p>
         <p class="dim">More: ${cmd("cd aboutme")}</p></div>`;
     },
 
@@ -321,7 +276,7 @@
       if (!LINKS[key]) return `usage: open ${Object.keys(LINKS).map((k) => cmd(`open ${k}`, k)).join(" | ")}`;
       if (key === "email") window.location.href = LINKS.email;
       else window.open(LINKS[key], "_blank", "noopener");
-      return `<span class="dim">opening ${key}…</span>`;
+      return `<span class="dim">opening ${key}...</span>`;
     },
 
     history() {
@@ -335,7 +290,7 @@
 
     gui() {
       window.location.href = "classic.html";
-      return `<span class="dim">switching to classic view…</span>`;
+      return `<span class="dim">switching to classic view...</span>`;
     },
 
     sudo() {
@@ -346,28 +301,30 @@
   handlers.dir = handlers.ls;
   handlers.cls = handlers.clear;
 
-  function run(raw, { silent = false } = {}) {
+  function run(raw) {
     const line = raw.trim();
     const echo = `<div class="echo">${promptHTML()} ${esc(raw)}</div>`;
 
     if (!line) {
-      if (!silent) scrollAfter(print(echo));
+      scrollAfter(print(echo));
       return;
     }
     cmdHistory.push(line);
     histIdx = cmdHistory.length;
 
-    const [name, ...args] = line.split(/\s+/);
+    const [name, ...rest] = line.split(/\s+/);
+    // Flags like -l or -la are accepted and ignored, so `ls -la` works.
+    // A lone "-" is an argument (cd -), not a flag.
+    const args = rest.filter((a) => !/^-\w/.test(a));
     const fn = handlers[name.toLowerCase()];
-    // "cd projects" style shortcut: typing a directory name alone enters it
+
     let result;
     if (fn) result = fn(args);
-    else if (resolve(name)?.type === "dir") result = handlers.cd([name]);
-    else result = `<span class="err">command not found: ${esc(name)}</span> <span class="dim">· type</span> ${cmd("help")}`;
+    else if (resolve(name)?.type === "dir") result = handlers.cd([name]); // typing "projects" alone enters it
+    else result = `<span class="err">command not found: ${esc(name)}</span> <span class="dim">Type</span> ${cmd("help")}`;
 
     if (result === null) return; // clear
-    const entry = print(silent ? result : echo + (result ? `<div>${result}</div>` : ""));
-    scrollAfter(entry);
+    scrollAfter(print(echo + (result ? `<div>${result}</div>` : "")));
   }
 
   // ==========================================================================
@@ -402,7 +359,7 @@
       parts[parts.length - 1] = matches[0];
       input.value = parts.join(" ") + (matches[0].endsWith("/") ? "" : " ");
     } else if (matches.length > 1) {
-      // extend to the longest common prefix, and show options
+      // extend to the longest common prefix, and show the options
       let prefix = matches[0];
       for (const m of matches) while (!m.startsWith(prefix)) prefix = prefix.slice(0, -1);
       parts[parts.length - 1] = prefix;
@@ -434,22 +391,17 @@
     }
   });
 
-  // Clickable commands
-  const fire = (target) => {
-    const c = target.closest(".cmd");
-    if (!c) return false;
-    run(c.dataset.cmd);
-    input.focus({ preventScroll: true });
-    return true;
-  };
-  document.addEventListener("click", (e) => fire(e.target));
-  document.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && fire(e.target)) e.preventDefault();
+  // Clickable commands, in the output and the sidebar
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button.cmd");
+    if (!b) return;
+    run(b.dataset.cmd);
+    if (finePointer) input.focus({ preventScroll: true });
   });
 
-  // Click anywhere on the screen focuses the input (unless selecting text or clicking a link)
+  // Clicking empty space in the terminal focuses the input (mouse only, and not while selecting text)
   screen.addEventListener("mouseup", (e) => {
-    if (e.target.closest("a, .cmd") || window.getSelection().toString()) return;
+    if (!finePointer || e.target.closest("a, button") || window.getSelection().toString()) return;
     input.focus({ preventScroll: true });
   });
 
@@ -464,7 +416,7 @@
 
   const welcome = () => `
     <div class="dim">Last login: ${new Date().toDateString()} on ttys001</div>
-    <div style="margin-top:10px">Welcome to <span class="hl">coopersizemore</span>.</div>
+    <div class="welcome">Welcome to <span class="hl">coopersizemore</span>.</div>
     <div>Type ${cmd("help")} to get started, or click anything green.
       Try ${cmd("ls")}, ${cmd("cd projects")}, or ${cmd("cd experience")}.</div>`;
 
@@ -472,17 +424,17 @@
 
   async function boot() {
     renderPrompt();
-    form.style.visibility = "hidden";
+    form.hidden = true;
     for (const l of bootLines) {
-      output.insertAdjacentHTML("beforeend", `<div>${l}</div>`);
+      output.insertAdjacentHTML("beforeend", `<div aria-hidden="true">${l}</div>`);
       await sleep(260);
     }
     await sleep(200);
-    print(`<div style="margin-top:14px">${welcome()}</div>`);
-    form.style.visibility = "";
-    input.focus({ preventScroll: true });
+    print(`<div class="boot-end">${welcome()}</div>`);
+    form.hidden = false;
+    if (finePointer) input.focus({ preventScroll: true });
 
-    // Deep link: terminal.html#projects
+    // Deep link: /#projects
     const hash = location.hash.slice(1).toLowerCase();
     if (FS[hash]) run(`cd ${hash}`);
   }

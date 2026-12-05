@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cooper Sizemore — Software Engineer</title>
-  <meta name="description" content="Cooper Sizemore — software engineer and NC State CS student. Backend systems, test infrastructure, and full-stack products." />
-  <meta property="og:title" content="Cooper Sizemore — Software Engineer" />
-  <meta property="og:description" content="Backend systems, test infrastructure, and full-stack products." />
+  <title>Cooper Sizemore, software engineer</title>
+  <meta name="description" content="Cooper Sizemore is a software engineer and NC State CS student working on backend services, test infrastructure, and full-stack products." />
+  <link rel="canonical" href="https://coopersizemore.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://coopersizemore.dev/" />
+  <meta property="og:title" content="Cooper Sizemore, software engineer" />
+  <meta property="og:description" content="Backend services, test infrastructure, and full-stack products. CS at NC State, class of 2027." />
+  <meta property="og:image" content="https://coopersizemore.dev/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><text x='4' y='23' font-family='monospace' font-size='20' fill='%2339ff6a'>&gt;_</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,6 +22,7 @@
   <link rel="stylesheet" href="terminal.css" />
 </head>
 <body>
+  <a class="skip-link" href="#plain">Skip to plain-text version</a>
   <div class="crt" aria-hidden="true"></div>
 
   <div class="layout">
@@ -32,10 +40,10 @@
       <nav class="side__nav" aria-label="Jump to section">
         <p class="side__label">// jump to</p>
         <ul>
-          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd aboutme" data-dir="aboutme">aboutme/</span></li>
-          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd experience" data-dir="experience">experience/</span></li>
-          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd projects" data-dir="projects">projects/</span></li>
-          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd contact" data-dir="contact">contact/</span></li>
+          <li><button type="button" class="cmd" data-cmd="cd aboutme" data-dir="aboutme">aboutme/</button></li>
+          <li><button type="button" class="cmd" data-cmd="cd experience" data-dir="experience">experience/</button></li>
+          <li><button type="button" class="cmd" data-cmd="cd projects" data-dir="projects">projects/</button></li>
+          <li><button type="button" class="cmd" data-cmd="cd contact" data-dir="contact">contact/</button></li>
         </ul>
       </nav>
 
@@ -48,28 +56,89 @@
 
       <div class="side__classic">
         <p>Not a terminal person?</p>
-        <a class="btn" href="classic.html">Switch to classic view &rarr;</a>
+        <a class="btn" href="classic.html">Switch to classic view</a>
       </div>
     </aside>
 
     <div class="term" id="term">
       <header class="term__bar">
-        <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="term__title">guest@coopersizemore: ~</span>
-        <span class="term__spacer" aria-hidden="true"></span>
       </header>
 
       <div class="term__screen" id="screen">
-        <div class="term__output" id="output" role="log" aria-live="polite"></div>
+        <!-- Not a live region: full pages would be read aloud on every command.
+             Short announcements go to #announce instead. -->
+        <div class="term__output" id="output"></div>
 
         <form class="term__line" id="form" autocomplete="off">
           <label for="input" class="term__prompt" id="prompt"></label>
-          <input id="input" class="term__input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal input" />
+          <input id="input" class="term__input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal command" />
         </form>
       </div>
     </div>
   </div>
 
+  <p id="announce" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <!-- Plain-text copy of the whole site, for search engines and screen readers.
+       Generated from content.js by scripts/build.mjs. Do not edit by hand. -->
+  <main id="plain" class="visually-hidden" tabindex="-1">
+    <p>This is the plain-text version of Cooper Sizemore's portfolio. A <a href="classic.html">classic, non-terminal view</a> is also available.</p>
+    <!-- build:static -->
+    <h2>About</h2>
+    <p>Software engineer. Computer Science at NC State, class of 2027.</p>
+    <p>I&#39;m a senior studying Computer Science, with a minor in Business, at NC State. My internships have mostly been on the backend: data pipelines, microservices, and the testing systems that keep them honest.</p>
+    <p>Most recently at Fidelity, I built a framework that checks financial numbers stay consistent all the way from the backend services to the screen. Before that I shipped telemetry services at Chesapeake Technology.</p>
+    <p>Outside of work I spend a lot of time building community. I revived NC State&#39;s ACM chapter, helped launch a hackathon, and TA Data Structures and Algorithms.</p>
+    <h3>Skills</h3>
+    <ul>
+      <li>Languages: Python, Java, JavaScript, SQL, C, HTML/CSS</li>
+      <li>Frameworks: React, FastAPI, Spring Boot, Node.js, PyTorch, Cypress, Cucumber</li>
+      <li>Infrastructure: PostgreSQL, Docker, Kubernetes, Kafka, Redis, Ansible, Linux</li>
+    </ul>
+    <h3>Leadership</h3>
+    <ul>
+      <li>President, then Vice President of ACM at NC State. Rebuilt the chapter to 200+ members, grew funding from $2.5K to over $20K, ran 14 events in two semesters, and launched WolfHacks, a 24-hour hackathon with 200 attendees.</li>
+      <li>Teaching assistant for Data Structures and Algorithms. Supporting 158 students through algorithm analysis and implementation.</li>
+      <li>Elsewhere on campus. Organizer for HackNC State, CS Student Ambassador, and assistant lead of the App Dev Club&#39;s Flutter team.</li>
+    </ul>
+
+    <h2>Experience</h2>
+    <h3>Software Engineering Intern at Fidelity Investments, Summer 2026, Durham, NC</h3>
+    <ul>
+      <li>Built an end-to-end integration testing framework that verifies financial calculations agree across backend services, APIs, and the rendered UI.</li>
+      <li>The framework caught 7 data discrepancies that would have reached production.</li>
+      <li>Designed a config-driven validation engine with the Strategy pattern, so adding a test is mostly configuration rather than new code.</li>
+      <li>Cut the suite&#39;s runtime from over 30 minutes to 8 with caching and smarter execution.</li>
+      <li>Used agentic AI workflows, including custom agent skills and context engineering, to speed up building and debugging.</li>
+    </ul>
+    <h3>Software Engineering Intern at Chesapeake Technology, Summer 2025, Remote</h3>
+    <ul>
+      <li>Shipped FastAPI microservices that turn device telemetry into customer reports, backed by PostgreSQL and deployed on Kubernetes.</li>
+      <li>Reworked the Kafka message format and cut event volume by 75%, which lightened the load on the UI.</li>
+      <li>Designed the Postgres schemas and query layer behind the reporting REST APIs.</li>
+      <li>Raised test coverage from 22% to 66% with unit and integration tests against mocked database connections.</li>
+    </ul>
+    <h3>AI Undergraduate Researcher at NC State, Spring 2025, Raleigh, NC</h3>
+    <ul>
+      <li>Benchmarked LLMs on redacting personal information from K-12 student essays.</li>
+      <li>Compared prompting strategies and error patterns across models, and reported findings weekly.</li>
+    </ul>
+
+    <h2>Projects</h2>
+    <h3>Interview Arcade</h3>
+    <p>Won 1st place overall at HackNC 2025. Mock technical interviews with a retro arcade look. You talk through a problem and write code. Audio streams to the backend in chunks as you speak, Gemini scores both the code and the communication, and ElevenLabs reads the feedback back to you. Built with React, FastAPI, Gemini API, ElevenLabs. <a href="https://github.com/coopersizemore/InterviewArcade" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <h3>PlayLS</h3>
+    <p>In development. A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added. You keep it, skip it, or cut it, and removals sync back to Spotify. Built with React, FastAPI, SQLAlchemy, Supabase, Vercel, GitHub Actions. <a href="https://github.com/coopersizemore/playls" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <h3>Cafe Ordering System</h3>
+    <p>Software Engineering course, NC State. A full-stack cafe platform with separate customer and staff roles, authentication, and live order tracking from placement to pickup. Built with React, Spring Boot, Hibernate, MySQL.</p>
+
+    <h2>Contact</h2>
+    <p>Hiring, building something interesting, or want to swap notes? Email is the fastest way to reach me. <a href="https://github.com/coopersizemore" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/cooper-sizemore/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <!-- /build:static -->
+  </main>
+
+  <script src="content.js"></script>
   <script src="terminal.js"></script>
 </body>
 </html>
