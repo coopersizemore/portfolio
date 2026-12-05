@@ -4,6 +4,11 @@
   document.documentElement.classList.add("js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Email is assembled at runtime so it never appears as plain text in the HTML,
+  // which keeps it away from most spam scrapers.
+  const email = ["coopergrayson04", "gmail.com"].join("@");
+  document.querySelectorAll("[data-email]").forEach((a) => (a.href = "mailto:" + email));
+
   // Footer year
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

@@ -4,11 +4,15 @@
   // ==========================================================================
   // Content
   // ==========================================================================
+  // Email is assembled at runtime so it never appears as plain text in the HTML,
+  // which keeps it away from most spam scrapers.
+  const EMAIL = ["coopergrayson04", "gmail.com"].join("@");
+
   const LINKS = {
     github: "https://github.com/coopersizemore",
     linkedin: "https://www.linkedin.com/in/cooper-sizemore/",
     resume: "resume.pdf",
-    email: "mailto:coopergrayson04@gmail.com",
+    email: "mailto:" + EMAIL,
   };
 
   const ROOT = "/coopersizemore";
@@ -129,7 +133,7 @@
           <p>Hiring, building something interesting, or just want to swap notes? Reach out.</p>
           <div class="item">
             <div class="kv">
-              <span class="dim">email</span><a href="${LINKS.email}">coopergrayson04@gmail.com</a>
+              <span class="dim">email</span><a href="${LINKS.email}">${EMAIL.replace("@", " [at] ")}</a>
               <span class="dim">github</span><a href="${LINKS.github}" target="_blank" rel="noopener">github.com/coopersizemore</a>
               <span class="dim">linkedin</span><a href="${LINKS.linkedin}" target="_blank" rel="noopener">linkedin.com/in/cooper-sizemore</a>
               <span class="dim">resume</span><a href="${LINKS.resume}" target="_blank" rel="noopener">resume.pdf</a>
@@ -180,6 +184,8 @@
 
   const pathOf = (dir) => (dir ? `~/${dir}` : "~");
   const promptHTML = () => `<span class="p">guest@coopersizemore:<span class="path">${pathOf(cwd)}</span>$</span>`;
+
+  document.querySelectorAll("[data-email]").forEach((a) => (a.href = LINKS.email));
 
   const sideLinks = [...document.querySelectorAll(".side__nav [data-dir]")];
 
