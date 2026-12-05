@@ -34,7 +34,7 @@
 
       <p class="side__bio">
         I build backend services, test infrastructure, and full-stack products.
-        Previously at <span class="hl">Fidelity</span> and <span class="hl">Chesapeake Technology</span>.
+        Previously at <span class="hl">Fidelity</span> and <span class="hl">Chesapeake Technology International</span>.
       </p>
 
       <nav class="side__nav" aria-label="Jump to section">
@@ -86,10 +86,10 @@
     <p>This is the plain-text version of Cooper Sizemore's portfolio. A <a href="classic.html">classic, non-terminal view</a> is also available.</p>
     <!-- build:static -->
     <h2>About</h2>
-    <p>Software engineer. Computer Science at NC State, class of 2027.</p>
-    <p>I&#39;m a senior studying Computer Science, with a minor in Business, at NC State. My internships have mostly been on the backend: data pipelines, microservices, and the testing systems that keep them honest.</p>
-    <p>Most recently at Fidelity, I built a framework that checks financial numbers stay consistent all the way from the backend services to the screen. Before that I shipped telemetry services at Chesapeake Technology.</p>
-    <p>Outside of work I spend a lot of time building community. I revived NC State&#39;s ACM chapter, helped launch a hackathon, and TA Data Structures and Algorithms.</p>
+    <p>Software engineer. Computer Science and Business at NC State, class of 2027.</p>
+    <p>I&#39;m a senior studying Computer Science, with a minor in Business, at NC State. I have experience building backend sytems, full-stack products, and test</p>
+    <p>Most recently at Fidelity, I built a integration testing framework that checks financial numbers stay consistent all the way from the backend services to the screen. Before that I shipped telemetry microservices at Chesapeake Technology International.</p>
+    <p>Outside of work I spend a lot of time building community. I revived NC State&#39;s ACM chapter, launched a yearly 24 hour hackathon at my university, and TA for Data Structures and Algorithms.</p>
     <h3>Skills</h3>
     <ul>
       <li>Languages: Python, Java, JavaScript, SQL, C, HTML/CSS</li>
@@ -98,9 +98,9 @@
     </ul>
     <h3>Leadership</h3>
     <ul>
-      <li>President, then Vice President of ACM at NC State. Rebuilt the chapter to 200+ members, grew funding from $2.5K to over $20K, ran 14 events in two semesters, and launched WolfHacks, a 24-hour hackathon with 200 attendees.</li>
-      <li>Teaching assistant for Data Structures and Algorithms. Supporting 158 students through algorithm analysis and implementation.</li>
-      <li>Elsewhere on campus. Organizer for HackNC State, CS Student Ambassador, and assistant lead of the App Dev Club&#39;s Flutter team.</li>
+      <li>President of ACM at NC State. Rebuilt the chapter to 200+ members, ran 14 events in two semesters, and launched WolfHacks, a 24-hour hackathon with 100+ attendees its first year.</li>
+      <li>Teaching assistant for Data Structures and Algorithms. Supporting 150+ students through algorithm analysis and implementation.</li>
+      <li>Elsewhere on campus. CS Student Ambassador, Competitive Programming Team, Software Organizer for HackNC State, and assistant lead of the App Dev Club&#39;s Flutter team.</li>
     </ul>
 
     <h2>Experience</h2>
@@ -112,7 +112,7 @@
       <li>Cut the suite&#39;s runtime from over 30 minutes to 8 with caching and smarter execution.</li>
       <li>Used agentic AI workflows, including custom agent skills and context engineering, to speed up building and debugging.</li>
     </ul>
-    <h3>Software Engineering Intern at Chesapeake Technology, Summer 2025, Remote</h3>
+    <h3>Software Engineering Intern at Chesapeake Technology International, Summer 2025, Remote</h3>
     <ul>
       <li>Shipped FastAPI microservices that turn device telemetry into customer reports, backed by PostgreSQL and deployed on Kubernetes.</li>
       <li>Reworked the Kafka message format and cut event volume by 75%, which lightened the load on the UI.</li>
@@ -121,7 +121,7 @@
     </ul>
     <h3>AI Undergraduate Researcher at NC State, Spring 2025, Raleigh, NC</h3>
     <ul>
-      <li>Benchmarked LLMs on redacting personal information from K-12 student essays.</li>
+      <li>Benchmarked local Hugging Face LLMs (Llama, BERT NER Models) on redacting personal information from K-12 student essays.</li>
       <li>Compared prompting strategies and error patterns across models, and reported findings weekly.</li>
     </ul>
 
@@ -129,12 +129,16 @@
     <h3>Interview Arcade</h3>
     <p>Won 1st place overall at HackNC 2025. Mock technical interviews with a retro arcade look. You talk through a problem and write code. Audio streams to the backend in chunks as you speak, Gemini scores both the code and the communication, and ElevenLabs reads the feedback back to you. Built with React, FastAPI, Gemini API, ElevenLabs. <a href="https://github.com/coopersizemore/InterviewArcade" target="_blank" rel="noopener">Source on GitHub</a></p>
     <h3>PlayLS</h3>
-    <p>In development. A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added. You keep it, skip it, or cut it, and removals sync back to Spotify. Built with React, FastAPI, SQLAlchemy, Supabase, Vercel, GitHub Actions. <a href="https://github.com/coopersizemore/playls" target="_blank" rel="noopener">Source on GitHub</a></p>
-    <h3>Cafe Ordering System</h3>
-    <p>Software Engineering course, NC State. A full-stack cafe platform with separate customer and staff roles, authentication, and live order tracking from placement to pickup. Built with React, Spring Boot, Hibernate, MySQL.</p>
+    <p>Have bloated playlists? This is for you. A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added. You either keep it, skip it, or cut it, and your choice syncs to your Spotify playlist. Integrates Spotify listening history to tailor the reviewing and song recommendations. Built with React, FastAPI, SQLAlchemy, Supabase, Vercel, GitHub Actions. <a href="https://github.com/coopersizemore/playls" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <h3>MLOps CI/CD Pipeline</h3>
+    <p>NC State Graduate DevOps Course. A team project that predicts which Reddit posts will land in the top 10% of engagement, and ships the model through a full CI/CD pipeline. Experiments train on university GPUs, each release has to match or beat the deployed model before it reaches staging, and production rolls out to Kubernetes with no downtime and rolls back on its own if any request fails. Built with Python, Docker, Kubernetes (k3s), GitHub Actions, Ansible. <a href="https://github.com/zachnorton14/reddit-post-predictor" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <h3>Trippy (Road Trip Agent)</h3>
+    <p>HackNC 2026. An AI trip planner that lives in iMessage. Each friend answers in their own DM, the group only votes where answers disagree, and Gemini drafts an itinerary for every possible outcome while the poll is open. Plans account for meals, breaks, and real drive times, and everyone gets a live dashboard with the map and schedule. Built with TypeScript, Node.js, Gemini API, OpenAI API, TimescaleDB, Drizzle. <a href="https://github.com/RameezMilk/road-trip-agent" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <h3>WolfCafe Ordering System</h3>
+    <p>Software Engineering course, NC State. A full-stack cafe platform with separate customer and staff roles, authentication, and live order tracking from placement to pickup. I built a layered REST backend with role-based access control and request logging, and redesigned the data model so menu items and recipes became a single product linked to its ingredients, a change that touched 40 files. Built with React, Spring Boot, Hibernate, MySQL.</p>
 
     <h2>Contact</h2>
-    <p>Hiring, building something interesting, or want to swap notes? Email is the fastest way to reach me. <a href="https://github.com/coopersizemore" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/cooper-sizemore/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <p>Email is the fastest way to reach me. Always happy to chat! <a href="https://github.com/coopersizemore" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/cooper-sizemore/" target="_blank" rel="noopener">LinkedIn</a>.</p>
     <!-- /build:static -->
   </main>
 

@@ -11,7 +11,7 @@
 window.CONTENT = {
   name: "Cooper Sizemore",
   role: "Software engineer",
-  school: "Computer Science at NC State, class of 2027",
+  school: "Computer Science and Business at NC State, class of 2027",
 
   links: {
     github: "https://github.com/coopersizemore",
@@ -22,9 +22,9 @@ window.CONTENT = {
 
   about: {
     paragraphs: [
-      "I'm a senior studying Computer Science, with a minor in Business, at NC State. My internships have mostly been on the backend: data pipelines, microservices, and the testing systems that keep them honest.",
-      "Most recently at Fidelity, I built a framework that checks financial numbers stay consistent all the way from the backend services to the screen. Before that I shipped telemetry services at Chesapeake Technology.",
-      "Outside of work I spend a lot of time building community. I revived NC State's ACM chapter, helped launch a hackathon, and TA Data Structures and Algorithms.",
+      "I'm a senior studying Computer Science, with a minor in Business, at NC State. I have experience building backend sytems, full-stack products, and test",
+      "Most recently at Fidelity, I built a integration testing framework that checks financial numbers stay consistent all the way from the backend services to the screen. Before that I shipped telemetry microservices at Chesapeake Technology International.",
+      "Outside of work I spend a lot of time building community. I revived NC State's ACM chapter, launched a yearly 24 hour hackathon at my university, and TA for Data Structures and Algorithms.",
     ],
     skills: [
       { label: "Languages", items: ["Python", "Java", "JavaScript", "SQL", "C", "HTML/CSS"] },
@@ -33,16 +33,16 @@ window.CONTENT = {
     ],
     leadership: [
       {
-        role: "President, then Vice President of ACM at NC State",
-        text: "Rebuilt the chapter to 200+ members, grew funding from $2.5K to over $20K, ran 14 events in two semesters, and launched WolfHacks, a 24-hour hackathon with 200 attendees.",
+        role: "President of ACM at NC State",
+        text: "Rebuilt the chapter to 200+ members, ran 14 events in two semesters, and launched WolfHacks, a 24-hour hackathon with 100+ attendees its first year.",
       },
       {
         role: "Teaching assistant for Data Structures and Algorithms",
-        text: "Supporting 158 students through algorithm analysis and implementation.",
+        text: "Supporting 150+ students through algorithm analysis and implementation.",
       },
       {
         role: "Elsewhere on campus",
-        text: "Organizer for HackNC State, CS Student Ambassador, and assistant lead of the App Dev Club's Flutter team.",
+        text: "CS Student Ambassador, Competitive Programming Team, Software Organizer for HackNC State, and assistant lead of the App Dev Club's Flutter team.",
       },
     ],
   },
@@ -62,12 +62,12 @@ window.CONTENT = {
         "Cut the suite's runtime from over 30 minutes to 8 with caching and smarter execution.",
         "Used agentic AI workflows, including custom agent skills and context engineering, to speed up building and debugging.",
       ],
-      stack: ["JavaScript", "Cypress", "Cucumber"],
+      stack: ["JavaScript", "Cypress", "Cucumber", "Angular", "Spring Boot"],
     },
     {
       file: "chesapeake.log",
       title: "Software Engineering Intern",
-      org: "Chesapeake Technology",
+      org: "Chesapeake Technology International",
       when: "Summer 2025",
       where: "Remote",
       bullets: [
@@ -85,7 +85,7 @@ window.CONTENT = {
       when: "Spring 2025",
       where: "Raleigh, NC",
       bullets: [
-        "Benchmarked LLMs on redacting personal information from K-12 student essays.",
+        "Benchmarked local Hugging Face LLMs (Llama, BERT NER Models) on redacting personal information from K-12 student essays.",
         "Compared prompting strategies and error patterns across models, and reported findings weekly.",
       ],
       stack: ["Python", "PyTorch", "Hugging Face"],
@@ -105,22 +105,40 @@ window.CONTENT = {
     {
       file: "playls.md",
       name: "PlayLS",
-      note: "In development",
+      note: "Have bloated playlists? This is for you",
       description:
-        "A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added. You keep it, skip it, or cut it, and removals sync back to Spotify.",
+        "A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added. You either keep it, skip it, or cut it, and your choice syncs to your Spotify playlist. Integrates Spotify listening history to tailor the reviewing and song recommendations.",
       stack: ["React", "FastAPI", "SQLAlchemy", "Supabase", "Vercel", "GitHub Actions"],
       url: "https://github.com/coopersizemore/playls",
     },
     {
+      file: "mlops-pipeline.md",
+      name: "MLOps CI/CD Pipeline",
+      note: "NC State Graduate DevOps Course",
+      description:
+        "A team project that predicts which Reddit posts will land in the top 10% of engagement, and ships the model through a full CI/CD pipeline. Experiments train on university GPUs, each release has to match or beat the deployed model before it reaches staging, and production rolls out to Kubernetes with no downtime and rolls back on its own if any request fails.",
+      stack: ["Python", "Docker", "Kubernetes (k3s)", "GitHub Actions", "Ansible"],
+      url: "https://github.com/zachnorton14/reddit-post-predictor"
+    },
+    {
+      file: "trippy.md",
+      name: "Trippy (Road Trip Agent)",
+      note: "HackNC 2026",
+      description:
+        "An AI trip planner that lives in iMessage. Each friend answers in their own DM, the group only votes where answers disagree, and Gemini drafts an itinerary for every possible outcome while the poll is open. Plans account for meals, breaks, and real drive times, and everyone gets a live dashboard with the map and schedule.",
+      stack: ["TypeScript", "Node.js", "Gemini API", "OpenAI API", "TimescaleDB", "Drizzle"],
+      url: "https://github.com/RameezMilk/road-trip-agent"
+    },
+    {
       file: "cafe-ordering.md",
-      name: "Cafe Ordering System",
+      name: "WolfCafe Ordering System",
       note: "Software Engineering course, NC State",
       description:
-        "A full-stack cafe platform with separate customer and staff roles, authentication, and live order tracking from placement to pickup.",
+        "A full-stack cafe platform with separate customer and staff roles, authentication, and live order tracking from placement to pickup. I built a layered REST backend with role-based access control and request logging, and redesigned the data model so menu items and recipes became a single product linked to its ingredients, a change that touched 40 files.",
       stack: ["React", "Spring Boot", "Hibernate", "MySQL"],
       url: null,
     },
   ],
 
-  contact: "Hiring, building something interesting, or want to swap notes? Email is the fastest way to reach me.",
+  contact: "Email is the fastest way to reach me. Always happy to chat!",
 };
