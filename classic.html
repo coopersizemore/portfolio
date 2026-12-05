@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooper Sizemore — Software Engineer</title>
+  <meta name="description" content="Cooper Sizemore — software engineer and NC State CS student. Backend systems, test infrastructure, and full-stack products." />
+  <meta property="og:title" content="Cooper Sizemore — Software Engineer" />
+  <meta property="og:description" content="Backend systems, test infrastructure, and full-stack products." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><text x='4' y='23' font-family='monospace' font-size='20' fill='%2339ff6a'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="nav__logo">cooper@sizemore<span class="dim">:~$</span><span class="cursor">_</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#about"><span class="dim">01.</span>about</a></li>
+        <li><a href="#experience"><span class="dim">02.</span>experience</a></li>
+        <li><a href="#projects"><span class="dim">03.</span>projects</a></li>
+        <li><a href="#contact"><span class="dim">04.</span>contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas class="hero__rain" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="hero__boot" aria-hidden="true">
+          <span class="dim">[ ok ]</span> secure connection established
+        </p>
+        <h1 class="hero__name glow" data-type="Cooper Sizemore">Cooper Sizemore</h1>
+        <p class="hero__role">Software Engineer <span class="dim">//</span> CS @ NC State '27</p>
+        <p class="hero__tagline">
+          I build backend services, test infrastructure, and full-stack products,
+          and I like making them faster than they were yesterday.
+        </p>
+
+        <!-- Hidden for now. Uncomment to show availability.
+        <div class="status">
+          <span class="status__dot"></span>
+          Open to full-time SWE roles starting 2027
+        </div>
+        -->
+
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#projects">view_projects</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">resume.pdf</a>
+          <a class="icon-link" href="https://github.com/coopersizemore" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="icon-link" href="https://www.linkedin.com/in/cooper-sizemore/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="Scroll to about">scroll <span>&darr;</span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <h2 class="section__title"><span class="prompt">$</span> cat about.md</h2>
+
+      <div class="about">
+        <div class="about__text reveal">
+          <p>
+            I'm a senior studying Computer Science (minor in Business) at
+            <span class="hl">NC State</span>. My internships have mostly been on the
+            backend: data pipelines, microservices, and the testing systems that keep them honest.
+          </p>
+          <p>
+            Most recently at <span class="hl">Fidelity</span>, I built a framework that checks
+            financial numbers stay consistent all the way from the backend services to the screen.
+            Before that I shipped telemetry services at <span class="hl">Chesapeake Technology</span>.
+          </p>
+          <p>
+            Outside of work I spend a lot of time building community. I revived NC State's
+            ACM chapter, helped launch a hackathon, and TA Data Structures &amp; Algorithms.
+          </p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel__bar"><em>skills.json</em></div>
+          <div class="skills">
+            <div class="skills__group">
+              <h3>languages</h3>
+              <ul class="tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>C</li><li>HTML/CSS</li></ul>
+            </div>
+            <div class="skills__group">
+              <h3>frameworks</h3>
+              <ul class="tags"><li>React</li><li>FastAPI</li><li>Spring Boot</li><li>Node.js</li><li>PyTorch</li><li>Cypress</li><li>Cucumber</li></ul>
+            </div>
+            <div class="skills__group">
+              <h3>infrastructure</h3>
+              <ul class="tags"><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li><li>Kafka</li><li>Redis</li><li>Ansible</li><li>Linux</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subhead reveal"><span class="dim">&gt;</span> leadership</h3>
+      <ul class="lead-list">
+        <li class="lead reveal">
+          <div class="lead__head">
+            <span class="lead__role">President → Vice President</span>
+            <span class="lead__org">ACM @ NC State</span>
+          </div>
+          <p>Rebuilt the chapter from scratch: 200+ members, funding up from $2.5K to $20K+,
+            14 events in two semesters, and the first <span class="hl">WolfHacks</span> hackathon (200 hackers).</p>
+        </li>
+        <li class="lead reveal">
+          <div class="lead__head">
+            <span class="lead__role">Teaching Assistant</span>
+            <span class="lead__org">Data Structures &amp; Algorithms</span>
+          </div>
+          <p>Supporting 158 students through algorithm analysis and data structure implementation.</p>
+        </li>
+        <li class="lead reveal">
+          <div class="lead__head">
+            <span class="lead__role">Also</span>
+            <span class="lead__org">around campus</span>
+          </div>
+          <p>HackNC State organizer · CS Student Ambassador · App Dev Club Flutter lead</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <h2 class="section__title"><span class="prompt">$</span> git log --experience</h2>
+
+      <ol class="timeline">
+        <li class="job reveal">
+          <div class="job__meta">
+            <span class="job__date">Summer 2026</span>
+            <span class="job__loc">Durham, NC</span>
+          </div>
+          <div class="card">
+            <h3 class="job__title">Software Engineering Intern <span class="at">@ Fidelity Investments</span></h3>
+            <div class="metrics">
+              <div><strong>7</strong><span>prod data bugs caught</span></div>
+              <div><strong>30m → 8m</strong><span>test suite runtime</span></div>
+            </div>
+            <ul class="bullets">
+              <li>Built an end-to-end integration testing framework that verifies financial calculations agree across backend services, APIs, and the rendered UI.</li>
+              <li>Designed a config-driven validation engine (Strategy pattern), so adding a new test is mostly configuration rather than new code.</li>
+              <li>Cut suite runtime by roughly 4x through caching and smarter execution.</li>
+              <li>Used agentic AI workflows (custom agent skills, context engineering) to speed up building and debugging.</li>
+            </ul>
+            <ul class="tags tags--sm"><li>JavaScript</li><li>Cypress</li><li>Cucumber</li><li>Agentic AI</li></ul>
+          </div>
+        </li>
+
+        <li class="job reveal">
+          <div class="job__meta">
+            <span class="job__date">Summer 2025</span>
+            <span class="job__loc">Remote</span>
+          </div>
+          <div class="card">
+            <h3 class="job__title">Software Engineering Intern <span class="at">@ Chesapeake Technology</span></h3>
+            <div class="metrics">
+              <div><strong>-75%</strong><span>Kafka event volume</span></div>
+              <div><strong>22% → 66%</strong><span>test coverage</span></div>
+            </div>
+            <ul class="bullets">
+              <li>Shipped FastAPI microservices that turn device telemetry into customer reports, backed by PostgreSQL and deployed on Kubernetes.</li>
+              <li>Reworked the Kafka message format, cutting event volume by three quarters and lightening the load on the UI.</li>
+              <li>Designed the Postgres schemas and query layer behind the reporting REST APIs.</li>
+              <li>Tripled test coverage with unit and integration tests against mocked database connections.</li>
+            </ul>
+            <ul class="tags tags--sm"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Kafka</li><li>Kubernetes</li></ul>
+          </div>
+        </li>
+
+        <li class="job reveal">
+          <div class="job__meta">
+            <span class="job__date">Spring 2025</span>
+            <span class="job__loc">Raleigh, NC</span>
+          </div>
+          <div class="card">
+            <h3 class="job__title">AI Undergraduate Researcher <span class="at">@ NC State</span></h3>
+            <ul class="bullets">
+              <li>Benchmarked LLMs on redacting personal information from K-12 student essays.</li>
+              <li>Compared prompting strategies and error patterns across models, and reported findings weekly.</li>
+            </ul>
+            <ul class="tags tags--sm"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>LLMs</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <h2 class="section__title"><span class="prompt">$</span> ls ./projects</h2>
+
+      <div class="projects">
+        <article class="project card reveal">
+          <div class="project__top">
+            <span class="project__folder" aria-hidden="true">&gt;_</span>
+            <div class="project__links">
+              <a href="https://github.com/coopersizemore/InterviewArcade" target="_blank" rel="noopener" aria-label="Interview Arcade on GitHub">github&nbsp;&#8599;</a>
+            </div>
+          </div>
+          <span class="badge">1st place overall · HackNC 2025</span>
+          <h3 class="project__title">Interview Arcade</h3>
+          <p>Mock technical interviews with a retro arcade look. You talk through a problem and write code.
+            Audio streams to the backend in chunks as you speak, Gemini scores both the code and the communication,
+            and ElevenLabs reads the feedback back to you.</p>
+          <ul class="tags tags--sm"><li>React</li><li>FastAPI</li><li>Gemini API</li><li>ElevenLabs</li></ul>
+        </article>
+
+        <article class="project card reveal">
+          <div class="project__top">
+            <span class="project__folder" aria-hidden="true">&gt;_</span>
+            <div class="project__links">
+              <a href="https://github.com/coopersizemore/playls" target="_blank" rel="noopener" aria-label="PlayLS on GitHub">github&nbsp;&#8599;</a>
+            </div>
+          </div>
+          <span class="badge badge--live">in development</span>
+          <h3 class="project__title">PlayLS</h3>
+          <p>A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added,
+            you keep, skip, or cut it, and removals sync back to Spotify. Built with Spotify OAuth and CI on GitHub Actions.</p>
+          <ul class="tags tags--sm"><li>React</li><li>FastAPI</li><li>SQLAlchemy</li><li>Supabase</li><li>Vercel</li></ul>
+        </article>
+
+        <article class="project card reveal">
+          <div class="project__top">
+            <span class="project__folder" aria-hidden="true">&gt;_</span>
+          </div>
+          <span class="badge">NC State · Software Engineering</span>
+          <h3 class="project__title">Cafe Ordering System</h3>
+          <p>A full-stack cafe platform with separate customer and staff roles, authentication, and live order tracking
+            from placement to pickup.</p>
+          <ul class="tags tags--sm"><li>React</li><li>Spring Boot</li><li>Hibernate</li><li>MySQL</li></ul>
+        </article>
+      </div>
+
+      <p class="more reveal">
+        <a href="https://github.com/coopersizemore?tab=repositories" target="_blank" rel="noopener">&gt; more on github <span class="cursor">_</span></a>
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <h2 class="section__title"><span class="prompt">$</span> ./connect.sh</h2>
+      <div class="contact__body reveal">
+        <p class="contact__lead glow">Let's talk.</p>
+        <p>Whether you're hiring, building something interesting, or just want to swap notes, my inbox is open.</p>
+        <a class="btn btn--solid btn--lg" href="mailto:coopergrayson04@gmail.com">send_message</a>
+        <ul class="contact__links">
+          <li><a href="https://github.com/coopersizemore" target="_blank" rel="noopener">github</a></li>
+          <li><a href="https://www.linkedin.com/in/cooper-sizemore/" target="_blank" rel="noopener">linkedin</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="dim">&copy; <span id="year"></span> Cooper Sizemore</span>
+    <a href="index.html" class="footer__term">&gt; back to terminal mode<span class="cursor">_</span></a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

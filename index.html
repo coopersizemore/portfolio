@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooper Sizemore — Software Engineer</title>
+  <meta name="description" content="Cooper Sizemore — software engineer and NC State CS student. Backend systems, test infrastructure, and full-stack products." />
+  <meta property="og:title" content="Cooper Sizemore — Software Engineer" />
+  <meta property="og:description" content="Backend systems, test infrastructure, and full-stack products." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><text x='4' y='23' font-family='monospace' font-size='20' fill='%2339ff6a'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="terminal.css" />
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="side" aria-label="About Cooper">
+      <div class="side__id">
+        <h1 class="side__name">Cooper<br />Sizemore</h1>
+        <p class="side__role">Software Engineer<br /><span class="dim">CS @ NC State '27</span></p>
+      </div>
+
+      <p class="side__bio">
+        I build backend services, test infrastructure, and full-stack products.
+        Previously at <span class="hl">Fidelity</span> and <span class="hl">Chesapeake Technology</span>.
+      </p>
+
+      <nav class="side__nav" aria-label="Jump to section">
+        <p class="side__label">// jump to</p>
+        <ul>
+          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd aboutme" data-dir="aboutme">aboutme/</span></li>
+          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd experience" data-dir="experience">experience/</span></li>
+          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd projects" data-dir="projects">projects/</span></li>
+          <li><span class="cmd" tabindex="0" role="button" data-cmd="cd contact" data-dir="contact">contact/</span></li>
+        </ul>
+      </nav>
+
+      <ul class="side__links">
+        <li><a href="https://github.com/coopersizemore" target="_blank" rel="noopener">github</a></li>
+        <li><a href="https://www.linkedin.com/in/cooper-sizemore/" target="_blank" rel="noopener">linkedin</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
+        <li><a href="mailto:coopergrayson04@gmail.com">email</a></li>
+      </ul>
+
+      <div class="side__classic">
+        <p>Not a terminal person?</p>
+        <a class="btn" href="classic.html">Switch to classic view &rarr;</a>
+      </div>
+    </aside>
+
+    <div class="term" id="term">
+      <header class="term__bar">
+        <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term__title">guest@coopersizemore: ~</span>
+        <span class="term__spacer" aria-hidden="true"></span>
+      </header>
+
+      <div class="term__screen" id="screen">
+        <div class="term__output" id="output" role="log" aria-live="polite"></div>
+
+        <form class="term__line" id="form" autocomplete="off">
+          <label for="input" class="term__prompt" id="prompt"></label>
+          <input id="input" class="term__input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal input" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="terminal.js"></script>
+</body>
+</html>
