@@ -7,6 +7,7 @@
  * (Vercel also runs the build on every deploy, so a forgotten build still ships.)
  *
  * Plain text only: no HTML. It is escaped when rendered.
+ * Projects: `url` is the source repo, optional `live` is a deployed site.
  */
 window.CONTENT = {
   name: "Cooper Sizemore",
@@ -110,6 +111,7 @@ window.CONTENT = {
         "A lazy Susan for Spotify playlists. Each song comes up for review a set number of days after it was added. You either keep it, skip it, or cut it, and your choice syncs to your Spotify playlist. Integrates Spotify listening history to tailor the reviewing and song recommendations.",
       stack: ["React", "FastAPI", "SQLAlchemy", "Supabase", "Vercel", "GitHub Actions"],
       url: "https://github.com/coopersizemore/playls",
+      live: "https://playls.coopersizemore.dev",
     },
     {
       file: "mlops-pipeline.md",

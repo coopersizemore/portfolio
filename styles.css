@@ -405,6 +405,7 @@ dd {
 .project__link {
   display: inline-block;
   margin-top: 12px;
+  margin-right: 24px;
   font-size: var(--fs-sm);
 }
 .more {

@@ -29,6 +29,7 @@ const indent = (html, n) =>
     .map((l) => (l.trim() ? " ".repeat(n) + l : ""))
     .join("\n");
 
+const bare = (url) => url.replace(/^https?:\/\//, "");
 const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 
 // --- classic.html ---------------------------------------------------------
@@ -78,6 +79,8 @@ ${C.projects
     <p class="project__note">${esc(p.note)}</p>
     <p>${esc(p.description)}</p>
     <p class="stack">${esc(p.stack.join(", "))}</p>${
+      p.live ? `\n    <a class="project__link" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(bare(p.live))}</a>` : ""
+    }${
       p.url ? `\n    <a class="project__link" href="${esc(p.url)}" target="_blank" rel="noopener">Source on GitHub</a>` : ""
     }
   </li>`
@@ -116,8 +119,8 @@ ${C.projects
   .map(
     (p) => `<h3>${esc(p.name)}</h3>
 <p>${esc(p.note)}. ${esc(p.description)} Built with ${esc(p.stack.join(", "))}.${
-      p.url ? ` ${ext(p.url, "Source on GitHub")}` : ""
-    }</p>`
+      p.live ? ` Live at ${ext(p.live, bare(p.live))}.` : ""
+    }${p.url ? ` ${ext(p.url, "Source on GitHub")}` : ""}</p>`
   )
   .join("\n")}
 
