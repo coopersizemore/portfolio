@@ -23,7 +23,7 @@ window.CONTENT = {
 
   about: {
     paragraphs: [
-      "I'm a senior studying Computer Science, with a minor in Business, at NC State. I have experience building backend sytems, full-stack products, and test",
+      "I'm a senior studying Computer Science, with a minor in Business, at NC State. I have experience building backend sytems, full-stack products, and testing frameworks.",
       "Most recently at Fidelity, I built a integration testing framework that checks financial numbers stay consistent all the way from the backend services to the screen. Before that I shipped telemetry microservices at Chesapeake Technology International.",
       "Outside of work I spend a lot of time building community. I revived NC State's ACM chapter, launched a yearly 24 hour hackathon at my university, and TA for Data Structures and Algorithms.",
     ],
