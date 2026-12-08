@@ -102,6 +102,7 @@ window.CONTENT = {
         "Mock technical interviews with a retro arcade look. You talk through a problem and write code. Audio streams to the backend in chunks as you speak, Gemini scores both the code and the communication, and ElevenLabs reads the feedback back to you.",
       stack: ["React", "FastAPI", "Gemini API", "ElevenLabs"],
       url: "https://github.com/coopersizemore/InterviewArcade",
+      live: "https://www.youtube.com/watch?v=iDLfkx3CNak"
     },
     {
       file: "playls.md",

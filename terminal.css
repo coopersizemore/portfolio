@@ -130,14 +130,25 @@ a:focus-visible {
   font-size: 13px;
 }
 .side__classic {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  padding: 14px;
+  border: 1px solid var(--green-dim);
+  background: rgba(57, 255, 106, 0.05);
 }
 .side__classic p {
   margin: 0 0 10px;
-  font-size: 13px;
-  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--green-soft);
+}
+.side__classic .btn {
+  padding-inline: 8px;
+}
+.side__classic .side__classic-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: center;
 }
 .btn {
   display: block;
@@ -149,6 +160,13 @@ a:focus-visible {
   font-size: 13px;
   box-shadow: 0 0 16px rgba(57, 255, 106, 0.4);
   transition: box-shadow 0.2s, background 0.2s;
+  /* a couple of soft pulses once the boot finishes, then it sits still */
+  animation: btn-pulse 1.6s ease-in-out 1.4s 2;
+}
+@keyframes btn-pulse {
+  50% {
+    box-shadow: 0 0 34px rgba(57, 255, 106, 0.85);
+  }
 }
 .btn:hover,
 .btn:focus-visible {
@@ -277,6 +295,12 @@ a:focus-visible {
 .welcome,
 .boot-end {
   margin-top: 12px;
+}
+.classic-hint {
+  margin-top: 10px;
+}
+.classic-hint a {
+  text-decoration: underline;
 }
 .boot-end .welcome {
   margin-top: 10px;
@@ -450,6 +474,7 @@ a:focus-visible {
     margin: 0;
     padding: 0;
     border: 0;
+    background: none;
   }
   .side__classic p {
     display: none;

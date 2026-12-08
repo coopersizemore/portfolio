@@ -424,7 +424,8 @@
     <div class="dim">Last login: ${new Date().toDateString()} on ttys001</div>
     <div class="welcome">Welcome to <span class="hl">coopersizemore</span>.</div>
     <div>Type ${cmd("help")} to get started, or click anything green.
-      Try ${cmd("ls")}, ${cmd("cd projects")}, or ${cmd("cd experience")}.</div>`;
+      Try ${cmd("ls")}, ${cmd("cd projects")}, or ${cmd("cd experience")}.</div>
+    <div class="classic-hint"><span class="dim">Not a terminal person?</span> <a href="classic.html">Switch to the classic view</a> <span class="dim">for the same content as a regular website.</span></div>`;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
 
