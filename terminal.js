@@ -45,8 +45,8 @@
       <h3>${esc(p.name)} <span class="hl">// ${esc(p.note)}</span></h3>
       <p>${esc(p.description)}</p>
       ${stack(p.stack)}
-      ${p.url || p.live
-        ? `<div class="links">${p.live ? ext(p.live, p.live.replace(/^https?:\/\//, "")) : ""}${p.url ? ext(p.url, "Source on GitHub") : ""}</div>`
+      ${p.url || p.live || p.demo
+        ? `<div class="links">${p.live ? ext(p.live, p.live.replace(/^https?:\/\//, "")) : ""}${p.demo ? ext(p.demo, "Demo video") : ""}${p.url ? ext(p.url, "Source on GitHub") : ""}</div>`
         : ""}
     </div>`;
 

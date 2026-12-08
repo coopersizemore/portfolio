@@ -7,7 +7,8 @@
  * (Vercel also runs the build on every deploy, so a forgotten build still ships.)
  *
  * Plain text only: no HTML. It is escaped when rendered.
- * Projects: `url` is the source repo, optional `live` is a deployed site.
+ * Projects: `url` is the source repo, optional `live` is a deployed site,
+ * optional `demo` is a demo video.
  */
 window.CONTENT = {
   name: "Cooper Sizemore",
@@ -102,7 +103,7 @@ window.CONTENT = {
         "Mock technical interviews with a retro arcade look. You talk through a problem and write code. Audio streams to the backend in chunks as you speak, Gemini scores both the code and the communication, and ElevenLabs reads the feedback back to you.",
       stack: ["React", "FastAPI", "Gemini API", "ElevenLabs"],
       url: "https://github.com/coopersizemore/InterviewArcade",
-      live: "https://www.youtube.com/watch?v=iDLfkx3CNak"
+      demo: "https://www.youtube.com/watch?v=iDLfkx3CNak",
     },
     {
       file: "playls.md",

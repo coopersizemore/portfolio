@@ -81,6 +81,9 @@ ${C.projects
     <p class="stack">${esc(p.stack.join(", "))}</p>${
       p.live ? `\n    <a class="project__link" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(bare(p.live))}</a>` : ""
     }${
+      p.demo ? `
+    <a class="project__link" href="${esc(p.demo)}" target="_blank" rel="noopener">Demo video</a>` : ""
+    }${
       p.url ? `\n    <a class="project__link" href="${esc(p.url)}" target="_blank" rel="noopener">Source on GitHub</a>` : ""
     }
   </li>`
@@ -120,7 +123,7 @@ ${C.projects
     (p) => `<h3>${esc(p.name)}</h3>
 <p>${esc(p.note)}. ${esc(p.description)} Built with ${esc(p.stack.join(", "))}.${
       p.live ? ` Live at ${ext(p.live, bare(p.live))}.` : ""
-    }${p.url ? ` ${ext(p.url, "Source on GitHub")}` : ""}</p>`
+    }${p.demo ? ` ${ext(p.demo, "Demo video")}` : ""}${p.url ? ` ${ext(p.url, "Source on GitHub")}` : ""}</p>`
   )
   .join("\n")}
 
